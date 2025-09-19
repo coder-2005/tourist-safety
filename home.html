@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tourist Safety — Home</title>
+  <meta name="description" content="Tourist Safety App — emergency help, authorised hotels, tour providers, live tracking, multilingual voice guide and more." />
+  <style>
+    /* Basic reset and layout */
+    :root{ --accent:#0b79d0; --accent-dark:#0962a0; --muted:#666 }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:#f6f8fb;color:#1b1b1b}
+    header{background:linear-gradient(90deg,var(--accent),#18a1d8);color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:48px;height:48px;border-radius:8px;background:white;padding:6px}
+    .container{max-width:1200px;margin:20px auto;padding:0 16px}
+    .grid{display:grid;gap:16px}
+    .cols-3{grid-template-columns:1fr 360px}
+    .card{background:white;border-radius:12px;padding:16px;box-shadow:0 4px 18px rgba(20,20,30,0.06)}
+    h1,h2{margin:0 0 12px}
+    p{margin:0 0 12px}
+
+    /* SOS float */
+    .sos-btn{position:fixed;right:18px;bottom:18px;background:#ff3b30;color:white;border-radius:50%;width:68px;height:68px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,0.18);z-index:999}
+    .sos-btn:active{transform:scale(.98)}
+
+    /* Top utilities */
+    .top-utilities{display:flex;gap:12px;align-items:center}
+    .pill{background:rgba(255,255,255,0.12);padding:8px 12px;border-radius:20px;font-weight:600}
+
+    /* Lists */
+    .list{display:flex;flex-direction:column;gap:10px}
+    .list-item{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:8px;border:1px dashed #e6eef7}
+    .list-item .meta{display:flex;gap:10px;align-items:center}
+
+    /* Small map */\    
+    #map{width:100%;height:300px;border-radius:8px}
+
+    /* Chatbox */
+    .chatbox{position:fixed;right:18px;bottom:100px;width:320px;max-height:500px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,0.18);z-index:998}
+    .chat-header{background:linear-gradient(90deg,var(--accent),#18a1d8);color:white;padding:12px;display:flex;align-items:center;gap:10px}
+    .chat-messages{padding:12px;flex:1;overflow:auto;background:#f9fbff}
+    .chat-input{display:flex;border-top:1px solid #eee;padding:10px;background:white}
+    .chat-input input{flex:1;padding:8px;border-radius:8px;border:1px solid #ddd}
+    .chat-input button{margin-left:8px;padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:white}
+
+    /* Responsive */
+    @media (max-width:900px){.cols-3{grid-template-columns:1fr}.chatbox{right:8px;left:8px;width:auto}}
+
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+    .rating{color:#ffb400;font-weight:700}
+    footer{padding:18px;text-align:center;color:#555}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%23ffffff'/><path d='M12 3l2.8 5.8L20 10l-4 3 1 6-5-3-5 3 1-6L4 10l5.2-1.2z' fill='%230b79d0'/></svg>" alt="logo">
+      <div>
+        <strong>Tourist Safety</strong><br>
+        <span class="muted">Smart safety for every journey</span>
+      </div>
+    </div>
+
+    <div class="top-utilities">
+      <div class="pill">Help Desk: <strong>+91 22 1234 5678</strong></div>
+      <div class="pill">Customer Care: <strong>+91 80 9876 5432</strong></div>
+      <a class="pill" href="tel:+919112223334">Emergency Call</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid cols-3">
+      <section class="card">
+        <h1>Welcome, Traveller</h1>
+        <p>Stay safe with live tracking, SOS, authorised hotels, verified tour operators with fixed prices, voice AI guide and 24/7 support.</p>
+
+        <h2>Quick Actions</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="#report">Report Incident</a>
+          <a class="btn" href="#hotels">Govt. Hotels</a>
+          <a class="btn" href="#tours">Tour Providers</a>
+          <a class="btn" id="start-voice-guide" href="#">Start Voice Guide</a>
+        </div>
+
+        <hr style="margin:14px 0">
+
+        <h2>Live Tourist Tracking</h2>
+        <p class="muted">Location updates powered by Google Maps Platform (replace API_KEY below).</p>
+        <div id="map" aria-label="Live map showing tourist location">Loading map…</div>
+
+        <h2 style="margin-top:14px">Digital Tourist ID</h2>
+        <div class="card" style="padding:10px;margin-top:8px">
+          <strong>ID:</strong> <span id="tourist-id">TS-4521-IND</span><br>
+          <strong>Name:</strong> John Doe<br>
+          <strong>Visit:</strong> 5 days remaining<br>
+          <a class="muted" href="#">Download QR Pass</a>
+        </div>
+
+      </section>
+
+      <aside class="card">
+        <h2>Emergency & SOS</h2>
+        <p class="muted">Tap SOS to call and send your location to emergency contacts.</p>
+        <button class="sos-like btn" id="sos-action" style="width:100%">SOS — Send Alert</button>
+        <hr style="margin:12px 0">
+        <h3>Nearest Police Station</h3>
+        <div class="list">
+          <div class="list-item"><div class="meta"><strong>Central Police Station</strong><div class="muted">1.8 km</div></div><a href="tel:+911122334455" class="btn">Call</a></div>
+          <div class="list-item"><div class="meta"><strong>East Police Outpost</strong><div class="muted">3.2 km</div></div><a href="tel:+911122334456" class="btn">Call</a></div>
+        </div>
+
+        <hr style="margin:12px 0">
+        <h3>Healthcare</h3>
+        <div class="list">
+          <div class="list-item"><div class="meta"><div><strong>City Hospital</strong><div class="muted">Emergency / 24x7</div></div></div><a href="tel:+911122334499" class="btn">Call</a></div>
+          <div class="list-item"><div class="meta"><div><strong>Dr. Meera Patel (GP)</strong><div class="muted">2.1 km</div></div></div><a class="btn" href="tel:+919876543210">Call</a></div>
+        </div>
+
+        <hr style="margin:12px 0">
+        <h3>Language</h3>
+        <label class="muted">Select UI / TTS language</label>
+        <select id="language-select" style="width:100%;padding:8px;border-radius:8px;margin-top:8px">
+          <option value="en-GB">English</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="bn-IN">Bengali</option>
+          <option value="mr-IN">Marathi</option>
+          <option value="es-ES">Spanish</option>
+        </select>
+        <button class="btn" id="play-sample-tts" style="margin-top:8px;width:100%">Play Safety Message</button>
+
+      </aside>
+    </div>
+
+    <section class="card" id="hotels" style="margin-top:16px">
+      <h2>Government-Authorised Hotels</h2>
+      <p class="muted">Verified hotels with fixed, transparent pricing (GST included)</p>
+      <div class="list">
+        <div class="list-item"><div class="meta"><div><strong>Heritage Residency</strong><div class="muted">Deluxe Room</div></div><div class="muted">₹3,499 / night</div></div><div style="display:flex;gap:8px"><a class="btn" href="#">Book</a><a class="muted" href="#">View details</a></div></div>
+        <div class="list-item"><div class="meta"><div><strong>Coastal Comfort</strong><div class="muted">Standard</div></div><div class="muted">₹2,199 / night</div></div><div style="display:flex;gap:8px"><a class="btn" href="#">Book</a><a class="muted" href="#">View details</a></div></div>
+      </div>
+    </section>
+
+    <section class="card" id="tours" style="margin-top:16px">
+      <h2>Tour Operator Providers (Fixed Prices)</h2>
+      <p class="muted">Certified tour operators offering fixed packages — no hidden fees.</p>
+      <div class="list">
+        <div class="list-item"><div class="meta"><div><strong>SafeTrails Pvt Ltd</strong><div class="muted">2-day mountain trek</div></div><div class="muted">₹4,999 / person</div></div><div style="display:flex;gap:8px"><a class="btn" href="#">Book</a><a class="muted" href="#">Policy</a></div></div>
+        <div class="list-item"><div class="meta"><div><strong>CityExplorers</strong><div class="muted">Half-day city tour</div></div><div class="muted">₹1,299 / person</div></div><div style="display:flex;gap:8px"><a class="btn" href="#">Book</a><a class="muted" href="#">Policy</a></div></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h2>Preferred Tourist Spots & Reviews</h2>
+      <div class="list">
+        <div class="list-item"><div><strong>Sunset Point</strong><div class="muted">Great for evening views</div></div><div style="text-align:right"><div class="rating">4.6 ★</div><a class="muted" href="#">Read reviews</a></div></div>
+        <div class="list-item"><div><strong>Old Fort</strong><div class="muted">Heritage walk recommended</div></div><div style="text-align:right"><div class="rating">4.4 ★</div><a class="muted" href="#">Read reviews</a></div></div>
+      </div>
+    </section>
+
+    <section class="card" id="report" style="margin-top:16px">
+      <h2>Report an Incident</h2>
+      <p class="muted">Fill this form to alert local authorities and our 24/7 helpdesk.</p>
+      <form id="incident-form" style="display:grid;gap:8px">
+        <input placeholder="Your name" required />
+        <input placeholder="Contact number" required />
+        <textarea placeholder="Describe incident" rows="3"></textarea>
+        <label class="muted">Attach photo (optional)</label>
+        <input type="file" />
+        <div style="display:flex;gap:8px">
+          <button class="btn" type="button" id="send-incident">Send Report</button>
+          <button class="muted" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <div class="chatbox" id="help-chat" aria-live="polite">
+    <div class="chat-header"><strong>24/7 Help Chat</strong><span style="margin-left:auto" class="muted">Online</span></div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-input">
+      <input id="chat-input" placeholder="Ask for help or type 'SOS'" />
+      <button id="chat-send">Send</button>
+    </div>
+  </div>
+
+  <a class="sos-btn" id="global-sos" href="#" title="SOS">SOS</a>
+
+  <footer>
+    © <span id="year"></span> Tourist Safety — Government Approved Platform • Customer Care: <strong>+91 80 9876 5432</strong>
+  </footer>
+
+  <script>
+    // --- Small helpers and demo behaviors ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // SOS behavior
+    function sendSosAlert(){
+      // Demo: in production, call backend to notify emergency contacts, share location via API, send SMS, and call emergency number.
+      alert('SOS activated — your location will be shared with emergency contacts and authorities (demo).');
+      // Example: navigator.geolocation.getCurrentPosition -> send to server
+      if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(function(pos){
+          console.log('coords', pos.coords.latitude, pos.coords.longitude);
+          // TODO: POST to backend /api/sos with coords and user id
+        }, function(err){ console.warn('geolocation error', err) });
+      }
+    }
+    document.getElementById('global-sos').addEventListener('click', function(e){ e.preventDefault(); sendSosAlert(); });
+    document.getElementById('sos-action').addEventListener('click', sendSosAlert);
+
+    // Incident form send (demo)
+    document.getElementById('send-incident').addEventListener('click', function(){
+      alert('Report sent to local authorities and helpdesk (demo).');
+    });
+
+    // Simple chat demo (no backend) — placeholder for 24/7 chat integration
+    const messagesEl = document.getElementById('chat-messages');
+    function addChat(from, text){
+      const el = document.createElement('div');
+      el.style.marginBottom='8px';
+      el.innerHTML = '<strong>'+from+':</strong> <div>'+text+'</div>';
+      messagesEl.appendChild(el);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+    document.getElementById('chat-send').addEventListener('click', function(){
+      const val = document.getElementById('chat-input').value.trim();
+      if(!val) return;
+      addChat('You', val);
+      document.getElementById('chat-input').value='';
+      // Demo bot reply
+      setTimeout(()=> addChat('Support', 'Thanks — we received your message. If this is an emergency, tap SOS.'), 700);
+    });
+
+    // --- Voice-based multilingual safety guide (uses Web Speech API) ---
+    const voicesCache = [];
+    function populateVoices(){
+      const v = speechSynthesis.getVoices();
+      voicesCache.length=0; voicesCache.push(...v);
+    }
+    speechSynthesis.onvoiceschanged = populateVoices;
+    populateVoices();
+
+    function speakText(text, langCode){
+      if(!('speechSynthesis' in window)) { alert('TTS not supported in this browser'); return; }
+      const utter = new SpeechSynthesisUtterance(text);
+      // pick voice with same lang if possible
+      const voice = voicesCache.find(v=>v.lang && v.lang.startsWith(langCode.split('-')[0]));
+      if(voice) utter.voice = voice;
+      utter.lang = langCode;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+
+    // Example multilingual safety messages — can be expanded/loaded from backend
+    const safetyMessages = {
+      'en-GB': 'Welcome to Tourist Safety. In case of emergency press the SOS button. Keep your phone and identity with you at all times. For serious emergencies, call local emergency number.',
+      'hi-IN': 'टूरिस्ट सेफ़्टी में आपका स्वागत है। आपातकाल की स्थिति में SOS बटन दबाएँ। अपना फ़ोन और पहचान आपके साथ रखें। गंभीर आपातकाल में स्थानीय आपात नंबर पर कॉल करें।',
+      'bn-IN': 'ট্যুরিস্ট সেফটিতে স্বাগতম। জরুরি হলে SOS বোতাম টিপুন। আপনার ফোন ও আইডি সাথে রাখুন।',
+      'mr-IN': 'टुरिस्ट सेफ्टी मध्ये आपले स्वागत आहे. आपत्कालीन परिस्थितीत SOS दाबा. आपला फोन व ओळख कायम ठेवा.'
+    };
+
+    document.getElementById('play-sample-tts').addEventListener('click', ()=>{
+      const lang = document.getElementById('language-select').value;
+      const msg = safetyMessages[lang] || safetyMessages['en-GB'];
+      speakText(msg, lang);
+    });
+
+    document.getElementById('start-voice-guide').addEventListener('click', function(e){ e.preventDefault();
+      const lang = document.getElementById('language-select').value;
+      const guide = safetyMessages[lang] || safetyMessages['en-GB'];
+      speakText(guide, lang);
+    });
+
+    // --- Google Maps / Tracking placeholder ---
+    // IMPORTANT: replace 'YOUR_GOOGLE_MAPS_API_KEY' with your server-side secure API key and enable Maps JS API on Google Cloud.
+    function initMapDemo(){
+      // This function is called by the Google Maps script when loaded.
+      if(!window.google) return;
+      const map = new google.maps.Map(document.getElementById('map'), { center:{lat:20.5937,lng:78.9629}, zoom:5 });
+      // Demo marker for tourist
+      const marker = new google.maps.Marker({position:{lat:20.5937,lng:78.9629},map, title:'You (demo)'});
+
+      // Example: periodically update marker based on backend / GPS
+      setInterval(()=>{
+        // In production, fetch latest coords from server & update marker.setPosition({lat, lng})
+      }, 8000);
+    }
+
+    // Dynamically load Google Maps script (commented by default). Uncomment and replace API key to enable.
+    /*
+    const script = document.createElement('script');
+    script.src = 'https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMapDemo&libraries=places';
+    script.async = true; document.head.appendChild(script);
+    */
+
+    // --- Nearby places / providers would typically come from an API. Demo stub for UI interactions ---
+    document.querySelectorAll('#tours .btn, #hotels .btn').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{ e.preventDefault(); alert('Booking flow placeholder — integrate payment gateway and booking API.'); });
+    });
+
+    // --- Accessibility and progressive enhancement notes:
+    // 1) For production, secure API keys and backend endpoints must be used.
+    // 2) For SOS, integrate SMS gateway, push notifications, and automated dispatcher for authorities.
+    // 3) For voice AI guide you can integrate server-side AI (Dialogflow / OpenAI / custom voice agent) and stream TTS.
+
+  </script>
+</body>
+</html>
